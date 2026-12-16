@@ -47,4 +47,10 @@ The best thing I can reccomend for this script is to run a dummy file while you 
 ### Output
 The final output for this code should be a smaller file that contains only the data needed. In my case, it has the three columns of data that I needed, which I can now use in BLAST much easier. It helped reduce the noise of extra data and make it smaller and easier to store. I wrote my outputs as FASTA files, but any format would work depending on the goal. 
 
-Tips: Make sure to be mindful of the csv reader and writer! It is helpful but can be tricky if not set up properly.
+### Tips
+Make sure to be mindful of the csv reader and writer! It is helpful but can be tricky if not set up properly. 
+
+I would also recomend making your own databse that can be used as your BLAST reference, it helps consolidate your query sequences and make for a cohesive BLAST search. 
+
+``` makeblastdb -in [input_file] -dbtype prot -parse_seqids ```
+``` blastdbcmd -db [input_file] -entry [input_sequence] ```
